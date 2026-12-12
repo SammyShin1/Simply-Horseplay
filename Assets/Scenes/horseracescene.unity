@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &82402419 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 628863866982596955, guid: 9296e9bfff292794bb392d3cff91a197, type: 3}
+  m_PrefabInstance: {fileID: 1689145520}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f5216028c9c3764788821241a22f7a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HorseRacer
 --- !u!1001 &135590654
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -484,6 +495,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!114 &308613305 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 628863866982596955, guid: 9296e9bfff292794bb392d3cff91a197, type: 3}
+  m_PrefabInstance: {fileID: 367639882}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f5216028c9c3764788821241a22f7a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HorseRacer
 --- !u!1001 &367639882
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -705,6 +727,56 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &689594022
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 689594023}
+  - component: {fileID: 689594024}
+  m_Layer: 0
+  m_Name: RaceManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &689594023
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 689594022}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 16.85419, y: 0, z: -2.05943}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &689594024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 689594022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b2b30ecda195594babeb0c4ed90b0a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RaceManager
+  track: {fileID: 438893229}
+  horses:
+  - {fileID: 1235092957}
+  - {fileID: 1455738655}
+  - {fileID: 82402419}
+  - {fileID: 308613305}
 --- !u!1001 &880654186
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -774,6 +846,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 626a50c462e9fbf4d9e0a1ee8da630b3, type: 3}
+--- !u!114 &1235092957 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 628863866982596955, guid: 9296e9bfff292794bb392d3cff91a197, type: 3}
+  m_PrefabInstance: {fileID: 1002673059812188533}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f5216028c9c3764788821241a22f7a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HorseRacer
+--- !u!114 &1455738655 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 628863866982596955, guid: 9296e9bfff292794bb392d3cff91a197, type: 3}
+  m_PrefabInstance: {fileID: 1771100058}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f5216028c9c3764788821241a22f7a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HorseRacer
 --- !u!1001 &1689145520
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -986,3 +1080,4 @@ SceneRoots:
   - {fileID: 1771100058}
   - {fileID: 1689145520}
   - {fileID: 367639882}
+  - {fileID: 689594023}
