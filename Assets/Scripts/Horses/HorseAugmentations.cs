@@ -25,22 +25,49 @@ public class HorseAugmentations : MonoBehaviour
     static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
     readonly List<GameObject> spawnedEffects = new List<GameObject>();
     MaterialPropertyBlock block;
+    bool originalsCaptured;
 
     void Awake()
+    {
+        EnsureInitialized();
+        RefreshVisuals();
+    }
+
+    void EnsureInitialized()
     {
         if(effectRoot == null)
         {
             effectRoot = transform;
         }
-        block = new MaterialPropertyBlock();
-        CaptureOriginals();
-        RefreshVisuals();
+        if(block == null)
+        {
+            block = new MaterialPropertyBlock();
+        }
+        if(!originalsCaptured)
+        {
+            CaptureOriginals();
+            originalsCaptured = true;
+        }
     }
 
     void CaptureOriginals()
     {
         foreach (PartSlot slot in partSlots)
         {
+            if(slot == null)
+            {
+                continue;
+            }
+
+            // Prefab assets can serialize a MeshFilter from the source model instead
+            // of the corresponding filter on this horse instance. Resolve that
+            // reference against this instance before caching its original mesh.
+            if(slot.meshFilter == null || (!slot.meshFilter.transform.IsChildOf(transform) && slot.meshFilter.transform != transform))
+            {
+                string filterName = slot.meshFilter != null ? slot.meshFilter.name : null;
+                Mesh sourceMesh = slot.meshFilter != null ? slot.meshFilter.sharedMesh : null;
+                slot.meshFilter = FindPartMeshFilter(slot.part, filterName, sourceMesh);
+            }
             if(slot.meshFilter == null)
             {
                 continue;
@@ -54,6 +81,59 @@ public class HorseAugmentations : MonoBehaviour
             slot.originalRotation = t.localRotation;
             slot.originalScale = t.localScale;
         }
+    }
+
+    MeshFilter FindPartMeshFilter(BodyPart part, string preferredName, Mesh preferredMesh)
+    {
+        MeshFilter[] localFilters = GetComponentsInChildren<MeshFilter>(true);
+        if(!string.IsNullOrEmpty(preferredName))
+        {
+            foreach(MeshFilter localFilter in localFilters)
+            {
+                if(localFilter.name == preferredName)
+                {
+                    return localFilter;
+                }
+            }
+        }
+        if(preferredMesh != null)
+        {
+            foreach(MeshFilter localFilter in localFilters)
+            {
+                if(localFilter.sharedMesh == preferredMesh)
+                {
+                    return localFilter;
+                }
+            }
+        }
+
+        string partName = part.ToString().ToLowerInvariant();
+        foreach(MeshFilter localFilter in localFilters)
+        {
+            string meshName = localFilter.name.ToLowerInvariant().Replace("_", " ").Replace("-", " ");
+            if(meshName.Contains(partName))
+            {
+                return localFilter;
+            }
+            if(part == BodyPart.Torso && (meshName.Contains("body") || meshName.Contains("torso")))
+            {
+                return localFilter;
+            }
+            if(part == BodyPart.FrontLeftLeg && IsLegMatch(meshName, "front", "left")) return localFilter;
+            if(part == BodyPart.FrontRightLeg && IsLegMatch(meshName, "front", "right")) return localFilter;
+            if(part == BodyPart.BackLeftLeg && IsLegMatch(meshName, "back", "left")) return localFilter;
+            if(part == BodyPart.BackRightLeg && IsLegMatch(meshName, "back", "right")) return localFilter;
+        }
+
+        return null;
+    }
+
+    static bool IsLegMatch(string name, string direction, string side)
+    {
+        bool directionMatches = direction == "front"
+            ? name.Contains("front") || name.Contains("fore")
+            : name.Contains("back") || name.Contains("hind") || name.Contains("rear");
+        return directionMatches && name.Contains(side) && (name.Contains("leg") || name.Contains("hoof"));
     }
 
     public float Apply(StatType stat, float baseValue)
@@ -94,6 +174,7 @@ public class HorseAugmentations : MonoBehaviour
             return false;
         }
 
+        EnsureInitialized();
         installed.Add(aug);
         RefreshVisuals();
         return true;
@@ -104,9 +185,22 @@ public class HorseAugmentations : MonoBehaviour
         bool removed = installed.Remove(aug);
         if(removed)
         {
+            EnsureInitialized();
             RefreshVisuals();
         }
         return removed;
+    }
+
+    public void CopyFrom(HorseAugmentations other)
+    {
+        if(other == null || other == this)
+        {
+            return;
+        }
+
+        EnsureInitialized();
+        installed = new List<Augmentation>(other.installed);
+        RefreshVisuals();
     }
 
     PartReplacement FindReplacement(BodyPart part)
@@ -132,12 +226,14 @@ public class HorseAugmentations : MonoBehaviour
     }
 
     [ContextMenu("Refresh Visuals")]
-    void RefreshVisuals()
+    public void RefreshVisuals()
     {
         if(!Application.isPlaying)
         {
             return;
         }
+
+        EnsureInitialized();
 
         foreach(GameObject effect in spawnedEffects)
         {
@@ -159,7 +255,7 @@ public class HorseAugmentations : MonoBehaviour
 
         foreach(PartSlot slot in partSlots)
         {
-            if(slot.meshFilter == null || slot.originalMesh == null)
+            if(slot == null || slot.meshFilter == null || slot.originalMesh == null)
             {
                 continue;
             }

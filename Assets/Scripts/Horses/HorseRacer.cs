@@ -7,6 +7,8 @@ public class HorseRacer : MonoBehaviour
     public float stamina = 100f;
     public float staminaDrain = 2f;
 
+    public float luck = 0.08f;
+
     public float currentSpeed = 0f;
     public float currentStamina = 0f;
     public float distance = 0f;
@@ -14,24 +16,28 @@ public class HorseRacer : MonoBehaviour
     public bool finished = false;
 
     public float raceDistance = 0f;
+    public float finishTime = 0f;
+
     HorseAugmentations augmentations;
+    float form = 1f;
+    float raceTime = 0f;
 
     void Awake()
     {
         augmentations = GetComponent<HorseAugmentations>();
-    }
-
-    void Start()
-    {
-        ResetForRace();
+        racing = false;
     }
 
     public void ResetForRace()
     {
+        racing = false;
+        finished = false;
         currentSpeed = 0f;
         distance = 0f;
-        finished = false;
+        raceTime = 0f;
+        finishTime = 0f;
         currentStamina = Stat(StatType.Stamina, stamina);
+        form = Random.Range(1f - luck, 1f + luck);
     }
 
     float Stat(StatType type, float baseValue)
@@ -47,7 +53,7 @@ public class HorseRacer : MonoBehaviour
             return;
         }
 
-        float topSpeed = Stat(StatType.MaxSpeed, maxSpeed);
+        float topSpeed = Stat(StatType.MaxSpeed, maxSpeed) * form;
         float accel = Stat(StatType.Acceleration, acceleration);
         float maxStamina = Stat(StatType.Stamina, stamina);
         float drain = Stat(StatType.StaminaDrain, staminaDrain);
@@ -59,9 +65,11 @@ public class HorseRacer : MonoBehaviour
 
         currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, accel * Time.deltaTime);
         distance += currentSpeed * Time.deltaTime;
+        raceTime += Time.deltaTime;
 
         if(raceDistance > 0f && distance >= raceDistance)
         {
+            finishTime = raceTime - (distance - raceDistance) / currentSpeed;
             distance = raceDistance;
             currentSpeed = 0f;
             finished = true;

@@ -63,6 +63,7 @@ public class Augmentation : ScriptableObject
     {
         List<string> buffs = new List<string>();
         List<string> nerfs = new List<string>();
+        List<string> visualEffects = new List<string>();
 
         foreach(StatModifier mod in modifiers)
         {
@@ -85,10 +86,22 @@ public class Augmentation : ScriptableObject
         }
 
         string text = flavor.Trim();
-
-        if(buffs.Count == 0 && nerfs.Count == 0)
+        if(useTint)
         {
-            return (text + " No visible effect.").Trim();
+            visualEffects.Add("changes the horse's color");
+        }
+        if(visualPrefab != null)
+        {
+            visualEffects.Add("adds a visual effect");
+        }
+        if(partReplacements.Exists(replacement => replacement != null && replacement.mesh != null))
+        {
+            visualEffects.Add("changes the horse's appearance");
+        }
+
+        if(buffs.Count == 0 && nerfs.Count == 0 && visualEffects.Count == 0)
+        {
+            return (text + " No effect configured yet.").Trim();
         }
         if(buffs.Count > 0)
         {
@@ -97,6 +110,10 @@ public class Augmentation : ScriptableObject
         if(nerfs.Count > 0)
         {
             text += " Side Effects: " + string.Join(", ", nerfs) + ".";
+        }
+        if(visualEffects.Count > 0)
+        {
+            text += " Visuals: " + string.Join(", ", visualEffects) + ".";
         }
         return text.Trim();
     }

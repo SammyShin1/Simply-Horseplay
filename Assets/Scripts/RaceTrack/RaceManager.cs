@@ -7,18 +7,31 @@ public class RaceManager : MonoBehaviour
 {
     public SplineContainer track;
     public List<HorseRacer> horses = new List<HorseRacer>();
-    private List<HorseRacer> finishOrder = new List<HorseRacer>();
+    public GameUI ui;
+
+    public event System.Action<List<HorseRacer>> OnRaceFinished;
+
     private bool raceRunning = false;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void ResetRace()
     {
+        StopAllCoroutines();
+        raceRunning = false;
+
+        foreach(HorseRacer horse in horses)
+        {
+            horse.ResetForRace();
+        }
+    }
+
+    public void StartRace()
+    {
+        ResetRace();
+
         float lapLength = track.CalculateLength();
 
-        foreach (HorseRacer horse in horses)
+        foreach(HorseRacer horse in horses)
         {
-            horse.racing = false;
-            horse.distance = 0f;
             horse.raceDistance = lapLength;
         }
 
@@ -29,11 +42,11 @@ public class RaceManager : MonoBehaviour
     {
         for(int i = 3; i > 0; i--)
         {
-            Debug.Log(i);
+            ui.ShowMessage(i.ToString());
             yield return new WaitForSeconds(1f);
         }
 
-        Debug.Log("Go!");
+        ui.ShowMessage("Go!");
 
         foreach(HorseRacer horse in horses)
         {
@@ -43,7 +56,6 @@ public class RaceManager : MonoBehaviour
         raceRunning = true;
     }
 
-    // Update is called once per frame
     void Update()
     {
         if(!raceRunning)
@@ -51,18 +63,19 @@ public class RaceManager : MonoBehaviour
             return;
         }
 
-        foreach (HorseRacer horse in horses)
+        foreach(HorseRacer horse in horses)
         {
-            if(horse.finished && !finishOrder.Contains(horse))
+            if(!horse.finished)
             {
-                finishOrder.Add(horse);
+                return;
             }
         }
 
-        if(finishOrder.Count == horses.Count)
-        {
-            raceRunning = false;
-            Debug.Log("Race over! Winner: " + finishOrder[0].name);
-        }
+        raceRunning = false;
+
+        List<HorseRacer> finishOrder = new List<HorseRacer>(horses);
+        finishOrder.Sort((a, b) => a.finishTime.CompareTo(b.finishTime));
+
+        OnRaceFinished?.Invoke(finishOrder);
     }
 }

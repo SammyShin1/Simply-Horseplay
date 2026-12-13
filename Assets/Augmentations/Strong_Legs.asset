@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Strong_Legs
   m_EditorClassIdentifier: Assembly-CSharp::Augmentation
   displayname: Strong Legs
-  cost: 100
+  cost: 150
   flavor: 
   modifiers:
   - stat: 1

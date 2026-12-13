@@ -1,0 +1,182 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5455426762081741430
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 45.452698
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 45.452698
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 45.452698
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 19.382
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.96
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.1147
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.000000037748954
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      propertyPath: m_Name
+      value: Horse_and_Rider
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8261574880722898947}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1291189084936709129}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8321150207942572834}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1439946612942895690}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1292634428099144094}
+  m_SourcePrefab: {fileID: 100100000, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+--- !u!1 &5149013423308642087 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b3dd425621da55048a00443d86b19e5e, type: 3}
+  m_PrefabInstance: {fileID: 5455426762081741430}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &8261574880722898947
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5149013423308642087}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 795b7e802602e424ca10553c27d9c63f, type: 3}
+  m_Controller: {fileID: 9100000, guid: d95f407824ecdd34eb3bebaaec2724d6, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1291189084936709129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5149013423308642087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d33c12e108b1be64b8896a0dc80e23c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HorseAnimator
+  racer: {fileID: 1439946612942895690}
+  animator: {fileID: 8261574880722898947}
+--- !u!114 &8321150207942572834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5149013423308642087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16c88ca6bdbb09940b724bb087c24f6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HorseMovement
+  track: {fileID: 0}
+  racer: {fileID: 1439946612942895690}
+  laneOffset: 0
+--- !u!114 &1439946612942895690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5149013423308642087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f5216028c9c3764788821241a22f7a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HorseRacer
+  maxSpeed: 10
+  acceleration: 5
+  stamina: 100
+  staminaDrain: 2
+  currentSpeed: 0
+  currentStamina: 0
+  distance: 0
+  racing: 1
+  finished: 0
+  raceDistance: 0
+--- !u!114 &1292634428099144094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5149013423308642087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c2a6af8c56041146a1a684e8e4635b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HorseAugmentations
+  partSlots:
+  - part: 3
+    meshFilter: {fileID: -5962755588348855424, guid: 626a50c462e9fbf4d9e0a1ee8da630b3, type: 3}
+  effectRoot: {fileID: 0}
+  installed:
+  - {fileID: 11400000, guid: 40d05f6317a6d004f8ea86cd5b468baa, type: 2}

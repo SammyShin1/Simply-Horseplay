@@ -15,8 +15,21 @@ MonoBehaviour:
   displayname: 
   cost: 100
   flavor: 
-  modifiers: []
-  useTint: 0
-  tint: {r: 0, g: 1, b: 0, a: 1}
+  modifiers:
+  - stat: 2
+    mode: 1
+    value: 40
+  - stat: 0
+    mode: 0
+    value: -5
+  useTint: 1
+  tint: {r: 1, g: 0.12919629, b: 0, a: 1}
   visualPrefab: {fileID: 0}
-  partReplacements: []
+  partReplacements:
+  - part: 1
+    mesh: {fileID: -8234954865023109096, guid: 6249d49dc7806ea42b18b23383ddf3df, type: 3}
+    material: {fileID: 0}
+    ignoreTint: 0
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: {x: 0, y: 0, z: 0}

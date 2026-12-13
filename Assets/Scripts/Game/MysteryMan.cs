@@ -23,6 +23,7 @@ public class MysteryMan : MonoBehaviour
 
     public Augmentation RollOne()
     {
-        return pool.Count > 0 ? pool[Random.Range(0, pool.Count)] : null;
+        List<Augmentation> candidates = pool.FindAll(a => a != null);
+        return candidates.Count > 0 ? candidates[Random.Range(0, candidates.Count)] : null;
     }
 }

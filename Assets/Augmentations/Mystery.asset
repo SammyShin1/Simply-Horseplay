@@ -12,11 +12,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a01edf2138e50e542921b8366b858a8f, type: 3}
   m_Name: Mystery
   m_EditorClassIdentifier: Assembly-CSharp::Augmentation
-  displayname: 
-  cost: 100
+  displayname: Mystery
+  cost: 200
   flavor: 
-  modifiers: []
+  modifiers:
+  - stat: 1
+    mode: 1
+    value: 80
+  - stat: 3
+    mode: 1
+    value: 80
   useTint: 0
   tint: {r: 0, g: 1, b: 0, a: 1}
   visualPrefab: {fileID: 0}
-  partReplacements: []
+  partReplacements:
+  - part: 3
+    mesh: {fileID: 7414509850709746518, guid: d372449b84f6b7a4ba2d80c7df7b8301, type: 3}
+    material: {fileID: 0}
+    ignoreTint: 0
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: {x: 0, y: 0, z: 0}
+  - part: 4
+    mesh: {fileID: 7414509850709746518, guid: d372449b84f6b7a4ba2d80c7df7b8301, type: 3}
+    material: {fileID: 0}
+    ignoreTint: 0
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: {x: 0, y: 0, z: 0}
+  - part: 5
+    mesh: {fileID: 7414509850709746518, guid: d372449b84f6b7a4ba2d80c7df7b8301, type: 3}
+    material: {fileID: 0}
+    ignoreTint: 0
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: {x: 0, y: 0, z: 0}
+  - part: 6
+    mesh: {fileID: 7414509850709746518, guid: d372449b84f6b7a4ba2d80c7df7b8301, type: 3}
+    material: {fileID: 0}
+    ignoreTint: 0
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: {x: 0, y: 0, z: 0}

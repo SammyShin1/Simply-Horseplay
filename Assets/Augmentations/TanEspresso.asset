@@ -12,11 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a01edf2138e50e542921b8366b858a8f, type: 3}
   m_Name: TanEspresso
   m_EditorClassIdentifier: Assembly-CSharp::Augmentation
-  displayname: 
-  cost: 100
+  displayname: TanEspresso
+  cost: 150
   flavor: 
-  modifiers: []
-  useTint: 0
-  tint: {r: 0, g: 1, b: 0, a: 1}
+  modifiers:
+  - stat: 1
+    mode: 1
+    value: 40
+  - stat: 3
+    mode: 1
+    value: 20
+  useTint: 1
+  tint: {r: 0.3962264, g: 0.28971338, b: 0.09531861, a: 1}
   visualPrefab: {fileID: 0}
   partReplacements: []
