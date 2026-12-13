@@ -563,7 +563,7 @@ MonoBehaviour:
     m_Value: {x: 0.91152036, y: 1, z: 0.99616206, w: -0.21316028}
   midtones:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 0.98770785, z: 0.6443945, w: -0.13901775}
+    m_Value: {x: 0.8128862, y: 1, z: 0.9534362, w: 0.08341041}
   highlights:
     m_OverrideState: 1
     m_Value: {x: 1, y: 0.9245359, z: 0.7524329, w: 0.12974975}
